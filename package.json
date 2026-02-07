@@ -1,0 +1,32 @@
+﻿{
+  "name": "nexusgame",
+  "version": "1.0.0",
+  "description": "🎮 Nexus Game - Telegram Casino WebApp",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "railway": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "telegram",
+    "casino",
+    "webapp",
+    "game",
+    "nexus"
+  ],
+  "author": "danii",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RipathD2/nexusgame.git"
+  }
+}
