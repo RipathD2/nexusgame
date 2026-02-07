@@ -3,127 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>🎮 Nexus Game - Telegram Casino</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>🎮 Nexus Casino - Premium Telegram Casino</title>
+    
+    <!-- Telegram -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="js/app.js" defer></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <meta name="theme-color" content="#0a0a12">
 </head>
 <body>
-    <div class="container">
-        <!-- Шапка -->
-        <header class="header">
-            <div class="user-info">
-                <div class="avatar" id="user-avatar">👤</div>
-                <div class="user-details">
-                    <h2 id="user-name">Загрузка...</h2>
-                    <div class="level">Уровень: <span id="user-level">1</span></div>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div class="loading-content">
+            <div class="casino-logo">🎮</div>
+            <div class="loading-text">Loading Premium Casino...</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" style="display: none;">
+        <!-- Header -->
+        <header class="casino-header">
+            <div class="balance-card">
+                <div class="balance-amount">
+                    <span class="balance-nc" id="balance-nc">⚡ 10,000</span>
+                    <span class="balance-nd" id="balance-nd">💎 1.00</span>
+                </div>
+                <div class="balance-actions">
+                    <button class="btn-deposit" onclick="openDeposit()">
+                        <i class="fas fa-plus"></i> Deposit
+                    </button>
+                    <button class="btn-withdraw" onclick="openWithdraw()">
+                        <i class="fas fa-exchange-alt"></i> Exchange
+                    </button>
                 </div>
             </div>
             
-            <div class="balance-container">
-                <div class="balance-card">
-                    <div class="balance-label">Nexus Coins (NC)</div>
-                    <div class="balance-amount" id="balance-nc">10,000</div>
+            <div class="profile-section">
+                <div class="profile-avatar" id="user-avatar">
+                    <i class="fas fa-user"></i>
                 </div>
-                <div class="balance-card">
-                    <div class="balance-label">Nexus Diamonds (ND)</div>
-                    <div class="balance-amount" id="balance-nd">1.00</div>
+                <div class="profile-info">
+                    <h3 id="user-name">Player</h3>
+                    <div class="profile-stats">
+                        <span>Level <span id="user-level">1</span></span>
+                        <span>Wins: <span id="user-wins">0</span></span>
+                    </div>
                 </div>
             </div>
         </header>
 
-        <!-- Игры -->
-        <section class="games-section">
+        <!-- Main Content -->
+        <main class="casino-main">
             <div class="section-title">
-                <i class="fas fa-gamepad"></i>
-                <h3>Доступные игры</h3>
+                <h2>🎮 Popular Games</h2>
+                <span class="view-all">View All</span>
             </div>
             
-            <div class="games-grid" id="games-container">
-                <!-- Игры загружаются через JS -->
-            </div>
-        </section>
-
-        <!-- Быстрая игра -->
-        <section class="quick-play">
-            <div class="section-title">
-                <i class="fas fa-bolt"></i>
-                <h3>Быстрая игра</h3>
+            <div class="games-grid" id="games-grid">
+                <!-- Games will be loaded here -->
             </div>
             
-            <div class="bet-controls">
-                <input type="number" id="bet-amount" class="bet-input" value="10" min="0.1" step="0.1">
+            <div class="quick-bet-card">
+                <h3 class="section-title">💰 Quick Bet</h3>
+                <div class="bet-input-group">
+                    <input type="number" class="bet-input" id="bet-amount" value="10" min="1" step="1">
+                    <span class="bet-currency">⚡</span>
+                </div>
                 
-                <div class="quick-buttons">
-                    <button class="quick-btn" onclick="changeBet(10)">+10</button>
-                    <button class="quick-btn" onclick="changeBet(100)">+100</button>
-                    <button class="quick-btn" onclick="setBet(1000)">1K</button>
-                    <button class="quick-btn" onclick="setBet(10000)">10K</button>
+                <div class="bet-buttons">
+                    <button class="bet-quick" onclick="setBet(10)">10</button>
+                    <button class="bet-quick" onclick="setBet(100)">100</button>
+                    <button class="bet-quick" onclick="setBet(500)">500</button>
+                    <button class="bet-quick" onclick="setBet(1000)">1K</button>
+                    <button class="bet-quick" onclick="setBet(5000)">5K</button>
+                    <button class="bet-quick" onclick="setBet(10000)">10K</button>
+                </div>
+                
+                <div class="quick-play-buttons">
+                    <button class="btn-play slots" onclick="playSlots()">
+                        <i class="fas fa-slot-machine"></i>
+                        <span>Slots</span>
+                    </button>
+                    <button class="btn-play dice" onclick="playDice()">
+                        <i class="fas fa-dice"></i>
+                        <span>Dice</span>
+                    </button>
+                    <button class="btn-play crash" onclick="playCrash()">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Crash</span>
+                    </button>
                 </div>
             </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="casino-nav">
+            <div class="nav-item active" onclick="showPage('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="showPage('games')">
+                <i class="fas fa-gamepad"></i>
+                <span>Games</span>
+            </div>
+            <div class="nav-item" onclick="showPage('leaderboard')">
+                <i class="fas fa-trophy"></i>
+                <span>Leaderboard</span>
+            </div>
+            <div class="nav-item" onclick="showPage('profile')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+            <div class="nav-item" onclick="showPage('shop')">
+                <i class="fas fa-store"></i>
+                <span>Shop</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Slots Modal -->
+    <div class="modal-overlay" id="slots-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎰 Lucky Slots</h2>
+                <button class="close-modal" onclick="closeModal('slots-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="slots-machine">
+                    <div class="slots-reels">
+                        <div class="slot-reel" id="reel1">🍒</div>
+                        <div class="slot-reel" id="reel2">🍋</div>
+                        <div class="slot-reel" id="reel3">⭐</div>
+                    </div>
+                    <div class="bet-info">
+                        <p>Bet: <strong id="slots-bet">10</strong> ⚡</p>
+                        <p>Multiplier: Up to x10</p>
+                    </div>
+                    <button class="btn-spin" onclick="spinSlots()">
+                        SPIN FOR <span id="spin-amount">10</span> ⚡
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Popup -->
+    <div class="win-popup" id="win-popup">
+        <div class="win-content">
+            <h2>🎉 YOU WIN!</h2>
+            <div class="win-amount" id="win-amount">+0 ⚡</div>
+            <div class="win-multiplier" id="win-multiplier">Multiplier: x1.00</div>
+            <button class="btn-continue" onclick="closeWin()">CONTINUE</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/casino.js"></script>
+    
+    <script>
+        // Initialize
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
             
-            <button class="btn btn-success" id="play-btn" onclick="playGame()">
-                <i class="fas fa-play"></i> ИГРАТЬ СЕЙЧАС
-            </button>
-        </section>
-
-        <!-- Админ кнопка (только для владельца) -->
-        <button class="btn" id="admin-btn" onclick="loadAdminStats()" style="display: none; margin-top: 20px;">
-            <i class="fas fa-crown"></i> Панель администратора
-        </div>
-    </div>
-
-    <!-- Скрытые поля -->
-    <input type="hidden" id="current-game" value="slots">
-
-    <!-- Модальное окно игры -->
-    <div id="game-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
-        <div style="background: var(--darker); padding: 30px; border-radius: 20px; max-width: 400px; width: 100%;">
-            <h2 style="text-align: center; margin-bottom: 20px;">🎮 Игра</h2>
-            <p style="text-align: center; margin-bottom: 20px;">Готовы играть?</p>
-            <button class="btn" onclick="playGame()">Играть</button>
-            <button class="btn" onclick="closeModal()" style="margin-top: 10px; background: var(--danger);">Отмена</button>
-        </div>
-    </div>
-
-    <!-- Модальное окно результата -->
-    <div id="result-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
-        <div style="background: var(--darker); padding: 30px; border-radius: 20px; max-width: 400px; width: 100%; text-align: center;">
-            <h2 id="result-title" style="margin-bottom: 20px;">🎮 Результат</h2>
-            <div id="result-amount" style="font-size: 24px; margin-bottom: 10px;"></div>
-            <div id="result-multiplier" style="margin-bottom: 20px;"></div>
-            <button class="btn" onclick="closeModal()">Продолжить</button>
-        </div>
-    </div>
-
-    <!-- Панель администратора -->
-    <div id="admin-panel" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
-        <div style="background: var(--darker); padding: 30px; border-radius: 20px; max-width: 500px; width: 100%;">
-            <h2 style="text-align: center; margin-bottom: 20px;"><i class="fas fa-crown"></i> Админ панель</h2>
-            <div id="admin-stats"></div>
-            <button class="btn" onclick="closeModal()" style="margin-top: 20px;">Закрыть</button>
-        </div>
-    </div>
-
-    <!-- Навигация -->
-    <nav class="navigation">
-        <button class="nav-btn active">
-            <i class="fas fa-home"></i>
-            <span>Главная</span>
-        </button>
-        <button class="nav-btn">
-            <i class="fas fa-history"></i>
-            <span>История</span>
-        </button>
-        <button class="nav-btn">
-            <i class="fas fa-store"></i>
-            <span>Магазин</span>
-        </button>
-        <button class="nav-btn">
-            <i class="fas fa-user"></i>
-            <span>Профиль</span>
-        </button>
-    </nav>
+            if (window.Telegram?.WebApp) {
+                Telegram.WebApp.ready();
+                Telegram.WebApp.expand();
+            }
+            
+            if (typeof Casino !== 'undefined') {
+                Casino.init();
+            }
+        }, 1500);
+    </script>
 </body>
 </html>
