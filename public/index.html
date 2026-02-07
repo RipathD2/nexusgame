@@ -2,196 +2,912 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>🎮 Nexus Casino - Premium Telegram Casino</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Game - Casino</title>
     
-    <!-- Telegram -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    
-    <meta name="theme-color" content="#0a0a12">
+    <style>
+        /* ========== RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0f0f23;
+            color: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 70px;
+            min-height: 100vh;
+        }
+        
+        /* ========== LOADING ========== */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f0f23;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid #6c5ce7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ========== HEADER ========== */
+        .header {
+            background: #1a1a2e;
+            padding: 15px;
+            border-bottom: 1px solid #2d2d4d;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: #6c5ce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .user-level {
+            color: #b0b0d0;
+            font-size: 14px;
+        }
+        
+        .balance-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .balance-card {
+            background: #252547;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .balance-label {
+            color: #b0b0d0;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .balance-amount {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .nc { color: #fdcb6e; }
+        .nd { color: #00b894; }
+        
+        /* ========== GAMES ========== */
+        .games-section {
+            padding: 20px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .game-card {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #2d2d4d;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #6c5ce7;
+        }
+        
+        .game-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .game-name {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .game-multiplier {
+            color: #00b894;
+            font-size: 14px;
+        }
+        
+        /* ========== QUICK BET ========== */
+        .quick-bet {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #2d2d4d;
+        }
+        
+        .bet-input {
+            width: 100%;
+            padding: 15px;
+            background: #0f0f23;
+            border: 2px solid #6c5ce7;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .bet-buttons {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+        }
+        
+        .bet-btn {
+            padding: 8px 15px;
+            background: #252547;
+            border: none;
+            border-radius: 20px;
+            color: white;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        
+        .bet-btn:hover {
+            background: #6c5ce7;
+        }
+        
+        .game-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .play-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .slots-btn { background: #6c5ce7; }
+        .dice-btn { background: #00b894; }
+        .crash-btn { background: #fd79a8; }
+        
+        /* ========== NAV ========== */
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1a1a2e;
+            border-top: 1px solid #2d2d4d;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #b0b0d0;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .nav-btn:hover {
+            background: #252547;
+            color: white;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        /* ========== MODALS ========== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid #2d2d4d;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2d2d4d;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #b0b0d0;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* ========== SLOTS ========== */
+        .slots-machine {
+            text-align: center;
+        }
+        
+        .slots-reels {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        
+        .reel {
+            width: 80px;
+            height: 80px;
+            background: #0f0f23;
+            border: 2px solid #6c5ce7;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .spin-btn {
+            width: 100%;
+            padding: 18px;
+            background: #6c5ce7;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .spin-btn:hover {
+            background: #5b4fcc;
+        }
+        
+        /* ========== NOTIFICATIONS ========== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1a1a2e;
+            border-left: 4px solid #6c5ce7;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.success {
+            border-left-color: #00b894;
+        }
+        
+        .notification.error {
+            border-left-color: #d63031;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Loading Screen -->
     <div id="loading">
-        <div class="loading-content">
-            <div class="casino-logo">🎮</div>
-            <div class="loading-text">Loading Premium Casino...</div>
-            <div class="loading-spinner"></div>
-        </div>
+        <h2>🎮 Nexus Game</h2>
+        <div class="spinner"></div>
+        <p>Загрузка казино...</p>
     </div>
 
     <!-- Main App -->
     <div id="app" style="display: none;">
         <!-- Header -->
-        <header class="casino-header">
-            <div class="balance-card">
-                <div class="balance-amount">
-                    <span class="balance-nc" id="balance-nc">⚡ 10,000</span>
-                    <span class="balance-nd" id="balance-nd">💎 1.00</span>
-                </div>
-                <div class="balance-actions">
-                    <button class="btn-deposit" onclick="openDeposit()">
-                        <i class="fas fa-plus"></i> Deposit
-                    </button>
-                    <button class="btn-withdraw" onclick="openWithdraw()">
-                        <i class="fas fa-exchange-alt"></i> Exchange
-                    </button>
+        <header class="header">
+            <div class="user-info">
+                <div class="avatar" id="user-avatar">👤</div>
+                <div>
+                    <div class="user-name" id="user-name">Игрок</div>
+                    <div class="user-level">Уровень <span id="user-level">1</span></div>
                 </div>
             </div>
             
-            <div class="profile-section">
-                <div class="profile-avatar" id="user-avatar">
-                    <i class="fas fa-user"></i>
+            <div class="balance-cards">
+                <div class="balance-card">
+                    <div class="balance-label">Nexus Coins</div>
+                    <div class="balance-amount nc" id="balance-nc">⚡ 0</div>
                 </div>
-                <div class="profile-info">
-                    <h3 id="user-name">Player</h3>
-                    <div class="profile-stats">
-                        <span>Level <span id="user-level">1</span></span>
-                        <span>Wins: <span id="user-wins">0</span></span>
-                    </div>
+                <div class="balance-card">
+                    <div class="balance-label">Nexus Diamonds</div>
+                    <div class="balance-amount nd" id="balance-nd">💎 0</div>
                 </div>
             </div>
         </header>
 
         <!-- Main Content -->
-        <main class="casino-main">
-            <div class="section-title">
-                <h2>🎮 Popular Games</h2>
-                <span class="view-all">View All</span>
-            </div>
-            
-            <div class="games-grid" id="games-grid">
-                <!-- Games will be loaded here -->
-            </div>
-            
-            <div class="quick-bet-card">
-                <h3 class="section-title">💰 Quick Bet</h3>
-                <div class="bet-input-group">
-                    <input type="number" class="bet-input" id="bet-amount" value="10" min="1" step="1">
-                    <span class="bet-currency">⚡</span>
+        <main>
+            <section class="games-section">
+                <h2 class="section-title">
+                    🎮 Игры
+                    <span style="color: #b0b0d0; font-size: 14px; cursor: pointer;">Все игры</span>
+                </h2>
+                
+                <div class="games-grid" id="games-grid">
+                    <!-- Games loaded via JS -->
                 </div>
                 
-                <div class="bet-buttons">
-                    <button class="bet-quick" onclick="setBet(10)">10</button>
-                    <button class="bet-quick" onclick="setBet(100)">100</button>
-                    <button class="bet-quick" onclick="setBet(500)">500</button>
-                    <button class="bet-quick" onclick="setBet(1000)">1K</button>
-                    <button class="bet-quick" onclick="setBet(5000)">5K</button>
-                    <button class="bet-quick" onclick="setBet(10000)">10K</button>
+                <div class="quick-bet">
+                    <h3 style="margin-bottom: 15px;">💰 Быстрая игра</h3>
+                    
+                    <input type="number" class="bet-input" id="bet-amount" value="10" min="1">
+                    
+                    <div class="bet-buttons">
+                        <button class="bet-btn" onclick="setBet(10)">10</button>
+                        <button class="bet-btn" onclick="setBet(100)">100</button>
+                        <button class="bet-btn" onclick="setBet(500)">500</button>
+                        <button class="bet-btn" onclick="setBet(1000)">1K</button>
+                        <button class="bet-btn" onclick="setBet(5000)">5K</button>
+                        <button class="bet-btn" onclick="setBet(10000)">10K</button>
+                    </div>
+                    
+                    <div class="game-buttons">
+                        <button class="play-btn slots-btn" onclick="playSlots()">
+                            <span>🎰</span>
+                            <span>Слоты</span>
+                        </button>
+                        <button class="play-btn dice-btn" onclick="playDice()">
+                            <span>🎲</span>
+                            <span>Кости</span>
+                        </button>
+                        <button class="play-btn crash-btn" onclick="playCrash()">
+                            <span>📈</span>
+                            <span>Краш</span>
+                        </button>
+                    </div>
                 </div>
-                
-                <div class="quick-play-buttons">
-                    <button class="btn-play slots" onclick="playSlots()">
-                        <i class="fas fa-slot-machine"></i>
-                        <span>Slots</span>
-                    </button>
-                    <button class="btn-play dice" onclick="playDice()">
-                        <i class="fas fa-dice"></i>
-                        <span>Dice</span>
-                    </button>
-                    <button class="btn-play crash" onclick="playCrash()">
-                        <i class="fas fa-chart-line"></i>
-                        <span>Crash</span>
-                    </button>
-                </div>
-            </div>
+            </section>
         </main>
 
-        <!-- Bottom Navigation -->
-        <nav class="casino-nav">
-            <div class="nav-item active" onclick="showPage('home')">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-btn" onclick="showPage('home')">
+                <div class="nav-icon">🏠</div>
+                <div style="font-size: 12px;">Главная</div>
             </div>
-            <div class="nav-item" onclick="showPage('games')">
-                <i class="fas fa-gamepad"></i>
-                <span>Games</span>
+            <div class="nav-btn" onclick="showPage('games')">
+                <div class="nav-icon">🎮</div>
+                <div style="font-size: 12px;">Игры</div>
             </div>
-            <div class="nav-item" onclick="showPage('leaderboard')">
-                <i class="fas fa-trophy"></i>
-                <span>Leaderboard</span>
+            <div class="nav-btn" onclick="showPage('shop')">
+                <div class="nav-icon">🛍️</div>
+                <div style="font-size: 12px;">Магазин</div>
             </div>
-            <div class="nav-item" onclick="showPage('profile')">
-                <i class="fas fa-user"></i>
-                <span>Profile</span>
+            <div class="nav-btn" onclick="showPage('leaderboard')">
+                <div class="nav-icon">🏆</div>
+                <div style="font-size: 12px;">Топ</div>
             </div>
-            <div class="nav-item" onclick="showPage('shop')">
-                <i class="fas fa-store"></i>
-                <span>Shop</span>
+            <div class="nav-btn" onclick="showPage('profile')">
+                <div class="nav-icon">👤</div>
+                <div style="font-size: 12px;">Профиль</div>
             </div>
         </nav>
     </div>
 
     <!-- Slots Modal -->
-    <div class="modal-overlay" id="slots-modal">
+    <div class="modal" id="slots-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>🎰 Lucky Slots</h2>
-                <button class="close-modal" onclick="closeModal('slots-modal')">
-                    <i class="fas fa-times"></i>
-                </button>
+                <h2>🎰 Счастливые слоты</h2>
+                <button class="close-btn" onclick="closeModal('slots-modal')">×</button>
             </div>
-            <div class="modal-body">
-                <div class="slots-machine">
-                    <div class="slots-reels">
-                        <div class="slot-reel" id="reel1">🍒</div>
-                        <div class="slot-reel" id="reel2">🍋</div>
-                        <div class="slot-reel" id="reel3">⭐</div>
-                    </div>
-                    <div class="bet-info">
-                        <p>Bet: <strong id="slots-bet">10</strong> ⚡</p>
-                        <p>Multiplier: Up to x10</p>
-                    </div>
-                    <button class="btn-spin" onclick="spinSlots()">
-                        SPIN FOR <span id="spin-amount">10</span> ⚡
-                    </button>
+            
+            <div class="slots-machine">
+                <div class="slots-reels">
+                    <div class="reel" id="reel1">🍒</div>
+                    <div class="reel" id="reel2">🍋</div>
+                    <div class="reel" id="reel3">⭐</div>
                 </div>
+                
+                <div style="margin: 20px 0;">
+                    <p>Ставка: <strong id="slots-bet">10</strong> ⚡</p>
+                    <p>Множитель: до <strong>x10</strong></p>
+                </div>
+                
+                <button class="spin-btn" id="spin-btn" onclick="spinSlots()">
+                    КРУТИТЬ ЗА <span id="spin-amount">10</span> ⚡
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Win Popup -->
-    <div class="win-popup" id="win-popup">
-        <div class="win-content">
-            <h2>🎉 YOU WIN!</h2>
-            <div class="win-amount" id="win-amount">+0 ⚡</div>
-            <div class="win-multiplier" id="win-multiplier">Multiplier: x1.00</div>
-            <button class="btn-continue" onclick="closeWin()">CONTINUE</button>
+    <!-- Dice Modal -->
+    <div class="modal" id="dice-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎲 Кости</h2>
+                <button class="close-btn" onclick="closeModal('dice-modal')">×</button>
+            </div>
+            
+            <div style="text-align: center; padding: 20px;">
+                <div style="display: flex; justify-content: center; gap: 20px; margin: 30px 0;">
+                    <div class="reel" id="dice1">⚀</div>
+                    <div class="reel" id="dice2">⚁</div>
+                </div>
+                
+                <div style="margin: 20px 0; font-size: 18px;">
+                    Сумма: <strong id="dice-total">0</strong>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                    <button class="bet-btn" onclick="playDiceGame('over')" style="background: #00b894;">
+                        БОЛЬШЕ 7<br><small>x1.98</small>
+                    </button>
+                    <button class="bet-btn" onclick="playDiceGame('under')" style="background: #00b894;">
+                        МЕНЬШЕ 7<br><small>x1.98</small>
+                    </button>
+                    <button class="bet-btn" onclick="playDiceGame('seven')" style="background: #fd79a8;">
+                        РОВНО 7<br><small>x4</small>
+                    </button>
+                    <button class="bet-btn" onclick="playDiceGame('double')" style="background: #fd79a8;">
+                        ДУБЛЬ<br><small>x6</small>
+                    </button>
+                </div>
+                
+                <p>Ставка: <strong id="dice-bet">10</strong> ⚡</p>
+            </div>
         </div>
     </div>
 
     <!-- JavaScript -->
-    <script src="js/casino.js"></script>
-    
     <script>
-        // Initialize
-        setTimeout(() => {
-            document.getElementById('loading').style.display = 'none';
-            document.getElementById('app').style.display = 'block';
+        // ========== GLOBAL STATE ==========
+        const App = {
+            user: null,
+            balance: { nc: 0, nd: 0 },
+            currentBet: 10,
+            isSpinning: false,
+            apiUrl: window.location.origin
+        };
+        
+        // ========== INITIALIZATION ==========
+        async function init() {
+            console.log('🚀 Инициализация Nexus Game...');
             
-            if (window.Telegram?.WebApp) {
-                Telegram.WebApp.ready();
-                Telegram.WebApp.expand();
+            // Загружаем пользователя
+            await loadUser();
+            
+            // Загружаем игры
+            loadGames();
+            
+            // Настраиваем события
+            setupEvents();
+            
+            // Обновляем UI
+            updateUI();
+            
+            // Скрываем загрузку
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+                
+                // Telegram WebApp
+                if (window.Telegram?.WebApp) {
+                    Telegram.WebApp.ready();
+                    Telegram.WebApp.expand();
+                }
+                
+                showNotification('Добро пожаловать в Nexus Game!', 'success');
+            }, 1000);
+        }
+        
+        // ========== USER MANAGEMENT ==========
+        async function loadUser() {
+            try {
+                // Пробуем получить данные из Telegram
+                let userData = {
+                    id: 'demo_user_' + Date.now(),
+                    username: 'demo',
+                    first_name: 'Игрок'
+                };
+                
+                if (window.Telegram?.WebApp?.initDataUnsafe?.user) {
+                    const tgUser = Telegram.WebApp.initDataUnsafe.user;
+                    userData = {
+                        id: tgUser.id,
+                        username: tgUser.username || 'user',
+                        first_name: tgUser.first_name || 'Игрок'
+                    };
+                }
+                
+                // Отправляем на сервер
+                const response = await fetch(App.apiUrl + '/api/user/data', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        telegram_id: userData.id,
+                        username: userData.username,
+                        first_name: userData.first_name
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    App.user = data.user;
+                    App.balance.nc = data.user.balance_nc;
+                    App.balance.nd = data.user.balance_nd;
+                    
+                    document.getElementById('user-name').textContent = data.user.first_name;
+                    document.getElementById('user-level').textContent = data.user.level;
+                    
+                    console.log('✅ Пользователь загружен:', data.user);
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки пользователя:', error);
+                // Демо данные
+                App.user = {
+                    id: 'demo',
+                    first_name: 'Демо Игрок',
+                    level: 1
+                };
+                App.balance.nc = 10000;
+                App.balance.nd = 1.0;
+            }
+        }
+        
+        // ========== GAMES ==========
+        function loadGames() {
+            const games = [
+                { id: 'slots', name: 'Слоты', icon: '🎰', multiplier: 'до x10' },
+                { id: 'dice', name: 'Кости', icon: '🎲', multiplier: 'до x6' },
+                { id: 'crash', name: 'Краш', icon: '📈', multiplier: 'до x100' },
+                { id: 'roulette', name: 'Рулетка', icon: '🎡', multiplier: 'x36' }
+            ];
+            
+            const container = document.getElementById('games-grid');
+            container.innerHTML = games.map(game => `
+                <div class="game-card" onclick="openGame('${game.id}')">
+                    <div class="game-icon">${game.icon}</div>
+                    <div class="game-name">${game.name}</div>
+                    <div class="game-multiplier">${game.multiplier}</div>
+                </div>
+            `).join('');
+        }
+        
+        // ========== SLOTS GAME ==========
+        async function spinSlots() {
+            if (App.isSpinning) return;
+            
+            const bet = App.currentBet;
+            
+            // Проверка баланса
+            if (bet > App.balance.nc) {
+                showNotification('Недостаточно Nexus Coins!', 'error');
+                return;
             }
             
-            if (typeof Casino !== 'undefined') {
-                Casino.init();
+            // Начинаем вращение
+            App.isSpinning = true;
+            const spinBtn = document.getElementById('spin-btn');
+            spinBtn.disabled = true;
+            spinBtn.textContent = 'КРУТИМ...';
+            
+            // Анимация вращения
+            animateReels();
+            
+            try {
+                // Отправляем запрос на сервер
+                const response = await fetch(App.apiUrl + '/api/game/slots', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: App.user.id,
+                        bet_amount: bet
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Останавливаем анимацию
+                setTimeout(() => {
+                    stopReels(data.reels || ['🍒', '🍋', '⭐']);
+                    
+                    if (data.win) {
+                        showNotification(`Победа! +${data.win_amount} ⚡ (x${data.multiplier})`, 'success');
+                        App.balance.nc = data.new_balance_nc;
+                    } else {
+                        showNotification('Попробуйте ещё раз!', 'error');
+                        App.balance.nc -= bet;
+                    }
+                    
+                    updateUI();
+                    App.isSpinning = false;
+                    spinBtn.disabled = false;
+                    spinBtn.innerHTML = `КРУТИТЬ ЗА <span id="spin-amount">${bet}</span> ⚡`;
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Ошибка игры в слоты:', error);
+                showNotification('Ошибка соединения', 'error');
+                App.isSpinning = false;
+                spinBtn.disabled = false;
+                spinBtn.innerHTML = `КРУТИТЬ ЗА <span id="spin-amount">${bet}</span> ⚡`;
             }
-        }, 1500);
+        }
+        
+        function animateReels() {
+            const symbols = ['🍒', '🍋', '🍊', '⭐', '7️⃣', '💎'];
+            const reels = ['reel1', 'reel2', 'reel3'];
+            
+            reels.forEach(reelId => {
+                let count = 0;
+                const interval = setInterval(() => {
+                    const reel = document.getElementById(reelId);
+                    reel.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    count++;
+                    
+                    if (count > 15) {
+                        clearInterval(interval);
+                    }
+                }, 50);
+            });
+        }
+        
+        function stopReels(result) {
+            document.getElementById('reel1').textContent = result[0] || '🍒';
+            document.getElementById('reel2').textContent = result[1] || '🍋';
+            document.getElementById('reel3').textContent = result[2] || '⭐';
+        }
+        
+        // ========== DICE GAME ==========
+        async function playDiceGame(prediction) {
+            const bet = App.currentBet;
+            
+            if (bet > App.balance.nc) {
+                showNotification('Недостаточно Nexus Coins!', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(App.apiUrl + '/api/game/dice', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: App.user.id,
+                        bet_amount: bet,
+                        prediction: prediction
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Показываем результат
+                document.getElementById('dice1').textContent = getDiceSymbol(data.dice[0]);
+                document.getElementById('dice2').textContent = getDiceSymbol(data.dice[1]);
+                document.getElementById('dice-total').textContent = data.total;
+                
+                if (data.win) {
+                    showNotification(`Победа! +${data.win_amount} ⚡ (x${data.multiplier})`, 'success');
+                    App.balance.nc = data.new_balance_nc;
+                } else {
+                    showNotification('Попробуйте ещё раз!', 'error');
+                    App.balance.nc -= bet;
+                }
+                
+                updateUI();
+                
+            } catch (error) {
+                console.error('Ошибка игры в кости:', error);
+                showNotification('Ошибка соединения', 'error');
+            }
+        }
+        
+        function getDiceSymbol(number) {
+            const symbols = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            return symbols[number - 1] || '⚀';
+        }
+        
+        // ========== UI FUNCTIONS ==========
+        function setupEvents() {
+            // Изменение ставки
+            const betInput = document.getElementById('bet-amount');
+            betInput.addEventListener('input', (e) => {
+                App.currentBet = parseInt(e.target.value) || 10;
+                updateBetDisplays();
+            });
+        }
+        
+        function updateUI() {
+            // Обновляем баланс
+            document.getElementById('balance-nc').textContent = `⚡ ${formatNumber(App.balance.nc)}`;
+            document.getElementById('balance-nd').textContent = `💎 ${App.balance.nd.toFixed(2)}`;
+            
+            // Обновляем отображение ставки
+            updateBetDisplays();
+        }
+        
+        function updateBetDisplays() {
+            document.getElementById('bet-amount').value = App.currentBet;
+            document.getElementById('slots-bet').textContent = App.currentBet;
+            document.getElementById('spin-amount').textContent = App.currentBet;
+            document.getElementById('dice-bet').textContent = App.currentBet;
+        }
+        
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num;
+        }
+        
+        // ========== MODAL FUNCTIONS ==========
+        function openGame(gameId) {
+            switch(gameId) {
+                case 'slots':
+                    openModal('slots-modal');
+                    break;
+                case 'dice':
+                    openModal('dice-modal');
+                    break;
+                default:
+                    showNotification('Игра в разработке', 'info');
+            }
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // ========== QUICK PLAY FUNCTIONS ==========
+        function playSlots() {
+            openModal('slots-modal');
+        }
+        
+        function playDice() {
+            openModal('dice-modal');
+        }
+        
+        function playCrash() {
+            showNotification('Игра Краш скоро будет доступна!', 'info');
+        }
+        
+        // ========== UTILITY FUNCTIONS ==========
+        function setBet(amount) {
+            App.currentBet = amount;
+            updateBetDisplays();
+        }
+        
+        function showPage(page) {
+            showNotification(`Страница "${page}" в разработке`, 'info');
+        }
+        
+        function showNotification(message, type = 'info') {
+            // Создаём уведомление
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div style="font-weight: bold; margin-bottom: 5px;">
+                    ${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'} 
+                    ${type === 'success' ? 'Успех' : type === 'error' ? 'Ошибка' : 'Информация'}
+                </div>
+                <div>${message}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Удаляем через 3 секунды
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // ========== START APP ==========
+        window.addEventListener('load', init);
+        
+        // Глобальные функции для HTML
+        window.openGame = openGame;
+        window.playSlots = playSlots;
+        window.playDice = playDice;
+        window.playCrash = playCrash;
+        window.spinSlots = spinSlots;
+        window.playDiceGame = playDiceGame;
+        window.setBet = setBet;
+        window.showPage = showPage;
+        window.closeModal = closeModal;
     </script>
 </body>
 </html>
